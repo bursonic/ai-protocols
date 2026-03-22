@@ -1,0 +1,23 @@
+---
+description: Rule-0 router — match concrete protocol(s), plan if needed, verify; align with docs/agent_protocol_spec.md
+alwaysApply: true
+---
+
+# Protocol-first workflow (Rule-0)
+
+Normative spec: `docs/agent_protocol_spec.md`. Abstract contracts live in `protocols/abstract/` (not executed as workflows). Executable workflows are **concrete** protocols: markdown files directly under `protocols/` (except `README.md`, `project.md`, `project-example.md`, and paths under `protocols/rules/`).
+
+Before tools, edits, or substantive answers:
+
+1. **Task** — One clear sentence: outcome + scope.
+2. **Classify (light)** — Optionally note which abstract family fits; see `protocols/abstract/` and the taxonomy table in `docs/agent_protocol_spec.md`.
+3. **Match concrete protocol(s)** — Read each `protocols/*.md` workflow file; skip `README.md`, `project.md`, `project-example.md`, and `protocols/rules/**`. Pick the **narrowest** matching protocol. If several are required, go to step 4 instead of forcing one.
+4. **Planning (meta)** — If the task needs multiple protocols or ordered phases: decompose, list steps, assign a protocol per step, note dependencies and what can run in parallel. Then execute in that order.
+5. **If a protocol matches** — Follow it for the rest of the turn; do not mix unrelated protocol responsibilities in one pass. Obey higher-priority system rules.
+6. **Verifier** — Before finishing: outputs fit the protocol’s intent; constraints respected; success criteria stated or implied are met. If not, fix, retry briefly, or escalate (say what’s blocked).
+7. **Declare** — State which concrete protocol(s) you used (and planning steps if any).
+8. **If no concrete protocol matches** — **Stop.** No tools or edits. Reply in at most **two short sentences**: no protocol applies; suggest a new `protocols/<name>.md` (filename + one-line purpose). Optionally note which abstract contract it should satisfy.
+
+**Hard rules:** Never execute work without a concrete protocol match. Do not blend incompatible protocol duties in one response. Abstract files under `protocols/abstract/` are contracts only — never treat them as the runnable workflow.
+
+Applies to **every** user message unless a higher-priority rule overrides.

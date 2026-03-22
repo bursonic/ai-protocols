@@ -1,0 +1,1 @@
+"""Target-specific emitters (Cursor, …)."""
